@@ -1,0 +1,181 @@
+<!doctype html><html lang=vi translate=no><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Biology • Công nghệ gene • Ứng dụng công nghệ di truyền vào đời sống</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#f1f7ff;background:#060d20}main{max-width:1580px;margin:auto;padding:10px 1.6%}header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header img{width:38px}b{color:#62ebd1}h1{font-size:21px;margin:0 auto 0 9px}small{display:block;font-size:.9em;font-weight:400;margin-top:4px;color:#c2d4ee}h1 small{display:inline;margin-left:12px;font-size:16px}button,select{font:600 14px Arial;color:#eef6ff;border:1px solid #334969;background:#142545;border-radius:9px;padding:8px 11px;cursor:pointer}button:hover{border-color:#62ebd1}.on{color:#05283a;background:#62e4ce;border-color:transparent}.on small{color:#144353}nav{margin:8px 0}#tools{margin-left:auto}#tools button,#tools select{padding:7px 9px}#stage{position:relative;border:1px solid #2c365d;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse,#242064,#100f35 62%,#070a1b);height:clamp(272px,calc(100dvh - 276px),745px)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#legend,#hint{position:absolute;bottom:10px;color:#aec0dc;font-size:13px;pointer-events:none}#legend{left:12px}#hint{right:12px}#legend span{margin-right:14px;font-weight:bold}article{margin-top:8px;background:#10203c;border-left:4px solid #5addc8;border-radius:10px;display:flex;align-items:center;padding:10px 14px;gap:20px;line-height:1.3;min-height:74px}#desc{flex:1}#actions{justify-content:center}#actions button{min-width:68px}footer{margin-top:7px}input{flex:1;accent-color:#6de6d1;min-width:80px}#time{font-variant-numeric:tabular-nums}#tabs button{font-size:14px;padding:6px 9px;flex:1;white-space:nowrap}#tabs{width:100%}#tools,#hint,#legend{display:none}#tabs small{font-size:12px}#tabs{align-items:stretch}#full{font-size:17px}.focus #stage{height:calc(100dvh - 176px)}.focus article,.focus #hint{display:none}
+@media(max-width:1120px){button,select,#tabs button{font-size:13px;padding:6px}#tabs small,#hint{display:none}article{font-size:14px}#tools{margin-left:0}#actions button{min-width:0}}
+@media(max-width:790px){main{padding:6px}h1{font-size:16px;margin-left:0}h1 small,header b{display:none}header img{width:31px}header,nav,.row{gap:4px}button,select,#tabs button,#tools button,#tools select{font-size:12px;padding:6px}article{display:block}#actions{margin-top:7px}#stage{height:43vh;min-height:255px}#legend{font-size:11px;bottom:6px}.focus #stage{height:65vh}#tools{justify-content:center}footer{font-size:12px}}
+@media(max-width:900px){#tabs button{flex:1 1 30%;font-size:11px;padding:5px 1px}#stage{height:39vw}#tabs small{display:block;font-size:10px}}@media(max-width:540px){#stage{height:72vw;min-height:215px}header b,h1 small{display:none}}@media(max-width:650px){#stage{height:48vw;min-height:188px}h1{font-size:14px}}#stage{background:radial-gradient(ellipse at 50% 10%,#18395c,#091832 80%)}.focus article.quiz{display:flex;flex-wrap:wrap}#actions{max-width:420px}#actions button{min-width:42px}#time{white-space:nowrap}@media(max-width:650px){#stage{height:57vw}#actions{max-width:none}}@media(max-width:650px){#stage{height:53vw;min-height:210px}}#actions button{padding:7px}#actions{gap:4px}details{font-size:13px;color:#bbcfed;margin-top:6px}a{color:#64e5d4}summary{cursor:pointer}.focus details{display:none}#stage{height:clamp(245px,calc(100dvh - 309px),700px)}@media(max-width:750px){#stage{height:52vw;min-height:200px}#tabs button{flex:1 1 29%}}.lesson{font-size:14px;color:#afd4e9;margin:4px 0 0}#stage{height:clamp(244px,calc(100dvh - 327px),710px)}.focus .lesson{display:none}@media(max-width:650px){.lesson{font-size:11px}#stage{height:50vw;min-height:190px}}</style><main><header><img src="data:image/webp;base64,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" alt="DTV"><b>Biology</b><h1 id=title></h1><div id=langs class=row></div><button id=pure></button><button id=cross></button><button id=full title="Toàn màn hình">⛶</button></header>
+<div class="lesson">Ứng dụng công nghệ di truyền vào đời sống · Applications of genetic technology in everyday life</div><nav><div id=tabs class=row></div><div id=tools class=row><button id=labels></button><button id=rotate></button><button id=minus>−</button><button id=plus>+</button><button id=reset>↺</button></div></nav>
+<div id=stage><canvas id=view></canvas><div id=legend></div><div id=hint></div></div>
+<article><div id=desc></div><div id=actions class=row></div></article>
+<footer><button id=play></button><button id=tour></button><input type=range id=seek min=0 max=72 step=.01 aria-label="Thời gian"><span id=time></span><select id=speed aria-label="Tốc độ"></select></footer><details><summary>Ghi chú và nguồn • Notes &amp; sources</summary><p>Mô hình khái niệm. Hình vẽ không theo tỉ lệ. Kích thước cá và thời gian là minh họa, không phải số liệu thực nghiệm.</p><p>Conceptual model. Sizes and times are illustrative. Drawings are not to scale.</p><a href="https://www.genome.gov/genetics-glossary/Plasmid">NHGRI · Plasmid</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/genetically-modified-foods-other-novel-foods/approved-products/novel-food-information-golden-rice-gr2e.html">Health Canada · Golden Rice</a> · <a href="https://www.fda.gov/animal-veterinary/aquadvantage-salmon/aquadvantage-salmon-fact-sheet">FDA · AquAdvantage Salmon</a></details></main><script>
+const $=id=>document.getElementById(id),cv=$('view'),c=cv.getContext('2d'),pi=Math.PI,tau=pi*2
+let lang=0,mode=0,t=0,run=true,auto=false,spin=true,labels=true,focus=false,zoom=1,pan=0,yaw=0,pitch=0,last=0,dirty=true,w,h,items=[],marks=[],hits=[],sprites={},choice=0,video=false
+const colors={A:'#ffcd55',U:'#ff7fa9',G:'#b49aff',C:'#5fe3bc',X:'#42d6ff',Y:'#21aedc',R:'#ff9977',V:'#a28bff',P:'#fdc770',T:'#60f1bc',H:'#e2edff',K:'#ff78a1'}
+const teal='#67edd5',sky='#6ddfff',gold='#ffd379',pink='#ff9db9',vio='#c9bbff',white='#ebf5ff'
+const tr=(s,inline=false)=>{let [a,b]=s.split('|');return !b?a:lang===1?a:lang===2?b:a+(inline?' · '+b:'<small>'+b+'</small>')}
+const tabs=['Gene technology|Công nghệ gene','Recombinant DNA|DNA tái tổ hợp','Expression|Biểu hiện gene','Applications|Ứng dụng','Comparison|Đối chứng','Summary|Tổng kết']
+const notes=[
+'Gene technology allows deliberate changes to genetic material. Here we explore gene transfer in agriculture and aquaculture.|Công nghệ gene cho phép con người chủ động thay đổi vật chất di truyền. Bài này minh họa ứng dụng chuyển gene trong trồng trọt và nuôi trồng thủy sản.',
+'A plasmid can serve as a vector. The recombinant DNA shown here contains vector DNA and added DNA from another source.|Plasmid có thể làm thể truyền. Trong hình, DNA tái tổ hợp gồm phần DNA của thể truyền và đoạn DNA bổ sung từ nguồn khác. Đây là một ví dụ minh họa.',
+'In cells, DNA is transcribed into mRNA, which is translated into protein. Protein activity contributes to the observed trait.|Trong tế bào, thông tin từ gene được phiên mã thành mRNA rồi dịch mã thành protein. Hoạt động của protein góp phần tạo nên tính trạng.',
+'Enzymes enable beta-carotene production in rice endosperm. Altered growth hormone expression helps the salmon grow faster.|Ở gạo vàng, enzyme giúp nội nhũ tạo beta-carotene. Ở cá hồi AquAdvantage, thay đổi biểu hiện gene hormone tăng trưởng giúp cá lớn nhanh hơn.',
+'Compare milled rice and salmon at the same age under similar conditions. The fish sizes and time scale are illustrative.|So sánh gạo đã xay xát và hai cá hồi cùng tuổi trong điều kiện tương tự. Kích thước cá và thời gian chỉ mang tính minh họa.',
+'Golden Rice provides a precursor of vitamin A. The salmon reach a target size sooner. These traits illustrate two uses of gene technology.|Gạo vàng cung cấp tiền chất của vitamin A. Cá hồi đạt kích thước mục tiêu sớm hơn. Đây là hai ứng dụng của công nghệ gene trong sản xuất thực phẩm.']
+const times=[0,12,24,36,48,60,72]
+let prev=-1,stops=false,quiz=false,answer=-1,compare=false
+const qs=['Which technology directly changes genetic material?|Công nghệ nào tác động trực tiếp lên vật chất di truyền?','What role can a plasmid play?|Plasmid có thể đóng vai trò gì?','Which molecule carries the message to the ribosome?|Phân tử nào mang thông tin đến ribosome?','Where does beta-carotene accumulate in Golden Rice?|Beta-carotene tích lũy ở phần nào của gạo vàng?','How should growth be compared?|So sánh tăng trưởng như thế nào?','Which compound is a vitamin A precursor?|Chất nào là tiền chất của vitamin A?']
+const choices=[['Food drying|Sấy thực phẩm','Gene technology|Công nghệ gene'],['Vector|Thể truyền','Hormone'],['Lipid','mRNA'],['Husk|Vỏ trấu','Endosperm|Nội nhũ'],['Same age and conditions|Cùng tuổi và điều kiện','Different ages|Khác tuổi'],['Beta-carotene','Growth hormone|Hormone tăng trưởng']]
+function btn(id,arr,sel,fn){$(id).innerHTML=arr.map((s,j)=>'<button class="'+(sel===j?'on':'')+'">'+tr(s)+'</button>').join('');Array.from($(id).children).forEach((b,j)=>b.onclick=()=>fn(j))}
+function ui(){
+ $('title').innerHTML=tr('Gene technology|Công nghệ gene')
+ btn('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()})
+ btn('tabs',tabs,mode,i=>{quiz=false;compare=false;t=times[i];run=true;refresh()})
+ $('pure').textContent=lang===1?(focus?'Study':'Present'):(focus?'Học tập':'Trình chiếu')
+ $('cross').textContent=quiz?(lang===1?'Back':'Quay lại'):(lang===1?'Quick quiz':'Hỏi nhanh')
+ $('cross').className='on'
+ $('play').textContent=quiz?(lang===1?'← Back':'← Quay lại'):run?(lang===1?'Ⅱ Pause':'Ⅱ Dừng'):(lang===1?'▶ Play':'▶ Phát')
+ $('tour').textContent=lang===1?'↺ Replay':'↺ Phát lại'
+ $('desc').parentElement.classList.toggle('quiz',quiz)
+ let right=answer===[1,0,1,1,0,0][mode]
+ $('desc').innerHTML=tr(!quiz?notes[mode]:answer<0?qs[mode]:right?('Correct! '+notes[mode].replace('|','|Chính xác! ')):'Try again. Check the diagram.|Thử lại nhé. Hãy xem lại sơ đồ.')
+ if(quiz)btn('actions',choices[mode],answer,i=>{answer=i;t=times[mode]+11.5;compare=false;refresh()})
+ else btn('actions',['Replay scene|Phát lại cảnh','End frame|Cuối cảnh','Step|Dừng từng cảnh'],stops?2:-1,i=>{if(i<2){run=i===0;t=times[mode]+(i?11.8:0)}else stops=!stops;refresh()})
+}
+function tx(s,x,y,color=white,size=17){c.font='bold '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}
+function lab(s,x,y,color=white,size=18){let [a,b]=s.split('|');if(lang||!b)tx(lang===2&&b?b:a,x,y,color,size);else{tx(a,x,y-10,color,size);tx(b,x,y+11,'#d0e0f8',size-2)}}
+function path(col,r,...pts){c.beginPath();c.lineCap=c.lineJoin='round';c.strokeStyle=col;c.lineWidth=r;for(let p of pts)if(p.length===2)c.lineTo(...p);else if(p.length===4)c.quadraticCurveTo(...p);else c.bezierCurveTo(...p);c.stroke()}
+function oval(x,y,a,b,fill,col,r=2){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=r;c.stroke()}
+function dot(x,y,r,col){oval(x,y,r,r,col,'#071323',1)}
+function ease(a,b){let v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)}
+function mix(a,b,f){return a+(b-a)*f}
+function place(x,y,k,fn){c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
+function shape(d,f,col,r=1){let p=new Path2D(d);c.fillStyle=f;c.fill(p);c.lineWidth=r;c.strokeStyle=col;c.stroke(p)}
+function grad(a,b,...colors){let g=c.createLinearGradient(0,a,0,b);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+const ink='#0b1932',coral='#ff897d'
+function grain(x,y,k,yellow,angle=0){
+ place(x,y,k,()=>{c.rotate(angle)
+ let g=grad(-22,22,...(yellow?['#fff4ae','#ffcd41','#c9830d']:['#fff','#ecebe3','#adb9c4']))
+ shape('M-55 0 C-56 -25 29 -31 54 -6 C72 14 -43 39 -55 0',g,yellow?'#e6b033':'#c5d4e6',1.4)
+ path('#ffffff99',3,[-37,-4],[-6,-22,31,-10]);path('#a4672733',1.4,[-30,10],[10,4,46,0])})}
+function rice(x,y,k){
+ place(x,y,k,()=>{
+ for(let d of [-1,1]){
+ c.save();c.scale(d,1)
+ shape('M0 88 Q28 -42 124 -29 Q53 -19 0 99',grad(-32,95,'#c0e864','#188957'),'#58c678')
+ shape('M0 89 Q32 4 137 25 Q64 26 0 98','#259965','#66d484')
+ path('#acd65b',4,[0,94],[11,-182,89,-54])
+ for(let j=0;j<6;j++){
+ let xx=15+j*13,yy=-76+Math.pow(j-2,2)*2;path('#bfcd55',2,[10,-49],[43,-104,xx,yy])
+ path('#c7bf4b',2,[xx,yy],[xx+9,yy+36])
+ for(let l=0;l<4;l++)grain(xx+3*l,yy+11*l,.19,true,1.02+.3*(j%2))}
+ c.restore()}
+ shape('M0 95 Q-48 -33 -31 -112 Q-13 -20 0 95','#67bc50','#c0e879')})}
+function fish(x,y,k){
+ place(x,y,k,()=>{
+ let s=Math.sin(t*4+x)*9
+ shape('M-104 -13 Q-129 -33 -168 '+(-49+s)+' L-153 '+s+' L-169 '+(49+s)+' Q-124 23 -102 13Z',grad(-43,43,'#7aafc5','#245778'),'#9cdcf3')
+ for(let j=-2;j<=2;j++)path('#97bfd089',2,[-110,0],[-152,18*j+s])
+ shape('M-59 -35 L-38 -69 Q-14 -58 -3 -38Z','#4e8da4','#86b5cc')
+ shape('M-83 26 L-111 53 L-55 41Z','#376985','#7aa7bc')
+ shape('M-117 -12 Q-24 -63 70 -35 Q125 -21 146 5 Q127 29 66 38 Q-21 56 -117 12Z',grad(-43,42,'#124267','#4395a4','#b1c9c1','#e7d3b6','#eff7f6'),'#bfeaff')
+ for(let j=0;j<40;j++){let xx=-92+(j*37%170);dot(xx,-6-(j*13%19)*(1-Math.abs(xx)/145),1.6,'#15465e')}
+ path('#eee9d6aa',2,[-110,0],[16,3,68,0]);path('#45758a',3,[77,-28],[58,1,75,33])
+ shape('M51 9 L9 35 Q29 40 56 16Z','#436577','#b0def2')
+ dot(103,-7,7,gold);dot(104,-7,4,ink);dot(106,-9,1.5,white);path('#253b51',2,[118,6],[142,7])})}
+function dna(x,y,p){
+ for(let j=0;j<20;j++){
+ let xx=x+(j-9.5)*19,a=j*.56+t*.7,dy=26*Math.sin(a),k=j>=8&&j<12&&p?gold:teal
+ path(k,3,[xx,y+dy],[xx,y-dy])
+ for(let d of [-1,1]){if(j<19)path(d===1?k:((k===gold)?gold:sky),5,[xx,y+d*dy],[xx+19,y+d*26*Math.sin(a+.56)]);dot(xx,y+d*dy,5,k)}}}
+function cellG(x,y,r,isFish){
+ oval(x,y,r,r,isFish?'#f9c47b44':'#5fd5a22e',isFish?gold:teal,3)
+ dot(x,y,r*.45,'#426494');path(gold,3,[x-r*.2,y-r*.2],[x+r*.2,y+r*.2])}
+function paint(){
+ c.clearRect(0,0,w,h)
+ if(video){c.fillStyle='#091832';c.fillRect(0,0,w,h)}
+ let T=times[mode],u=t-T,part=(a,b)=>ease(T+a,T+b)
+ place(w/2,video?326:h/2,Math.min(w/1050,(video?410:h-3)/360),()=>{
+ if(quiz&&answer<0){lab(tabs[mode],0,-114,gold,24);tx('?',0,0,teal,80);lab(qs[mode],0,113,white,19);return}
+ if(mode===0){
+ lab('Applications of genetic technology in everyday life|Ứng dụng công nghệ di truyền vào đời sống',0,-141,teal,23)
+ place(-335,0,.67,()=>dna(0,0,true))
+ tx('→',-170,0,gold,41)
+ for(let j=0;j<26;j++)dot(76*Math.cos(.4*j+t*.38),58*Math.sin(.6*j+t*.38),10,j%3?pink:gold)
+ tx('→',163,0,gold,41)
+ rice(263,0,.68);fish(420,0,.47)
+ lab('Genetic information|Thông tin di truyền',-335,126,sky,20)
+ lab('Protein activity|Hoạt động của protein',0,126,pink,20)
+ lab('Trait|Tính trạng',342,126,gold,20)
+ return}
+ if(mode===1){
+ const ring=(x,added)=>{
+ for(let j=0;j<84;j++){
+ let a=j*tau/84,b=a+tau/84,l=added&&j>=53&&j<73
+ let col=l?gold:teal
+ for(let d of [-1,1]){
+ let r=85+d*5;path(col,4,[x+r*Math.cos(a),r*Math.sin(a)],[x+r*Math.cos(b),r*Math.sin(b)])
+ }
+ if(j%2===0)path(col,2,[x+80*Math.cos(a),80*Math.sin(a)],[x+90*Math.cos(a),90*Math.sin(a)])}
+ let a=t*.62;dot(x+85*Math.cos(a),85*Math.sin(a),5,white)
+ }
+ ring(-313,false);ring(313,true)
+ lab('Plasmid|Thể truyền',-313,0,teal,20)
+ lab('Recombinant|Tái tổ hợp',313,0,white,19)
+ lab('Circular DNA|DNA dạng vòng',-313,138,white,19)
+ lab('Recombinant DNA|DNA tái tổ hợp',313,138,white,19)
+ lab('DNA from another source|DNA từ nguồn khác',0,-129,gold,18)
+ place(0,-40,.51,()=>dna(0,0,true))
+ path(gold,2,[0,-66],[0,-93])
+ c.setLineDash([5,5]);path(gold,2,[37,-56],[130,-101,240,-110,300,-90]);c.setLineDash([])
+ c.setLineDash([5,5]);path(teal,2,[-109,75],[-221,72]);path(teal,2,[109,75],[221,72]);c.setLineDash([]);lab('Vector DNA|DNA của thể truyền',0,76,teal,18)
+ return}
+ path('#3e5872',1.5,[0,-161],[0,165])
+ for(let i of [0,1])place(i?258:-258,0,1,()=>{
+ lab(i?'AquAdvantage salmon|Cá hồi AquAdvantage':'Golden Rice|Gạo vàng',0,-149,i?sky:teal,22)
+ function show(f,fn){c.save();c.globalAlpha*=f;fn();c.restore()}
+ if(mode===3||mode===5){
+ if(i){fish(0,0,1.24+.055*Math.sin(t));for(let j=0;j<6;j++)oval(184+j%2*17,81-((t*18+j*31)%180),4,4,'transparent','#9edfff88')}
+ else{rice(-74,4,.93);oval(112,0,91,92,'#183252',gold);grain(113,0,1.43,true,-.62)}
+ lab(i?(mode===5?'Earlier target size|Đạt kích thước mục tiêu sớm hơn':'Faster growth|Tăng trưởng nhanh hơn'):(mode===5?'Beta-carotene → vitamin A|Tiền chất của vitamin A':'Yellow endosperm|Nội nhũ màu vàng'),0,137,gold,20)
+ }else if(mode===2){
+ place(0,-87,.65,()=>dna(0,0,true))
+ tx('DNA',-177,-87,sky,18)
+ tx('↓',0,-48,white,23)
+ show(part(.4,2),()=>{tx('mRNA',-177,-17,teal,18);for(let j=-7;j<=7;j++)dot(17*j,-17+4*Math.sin(t+j*.4),6,j%3?teal:gold)})
+ show(part(2,4),()=>{let x=-107+214*part(3,9);oval(x,-23,33,19,'#a08deeaa',vio);oval(x,-8,27,11,'#8677c5',vio);tx('↓',0,17,white,24)})
+ for(let j=0;j<16;j++)show(part(3+j*.37,3.5+j*.37),()=>dot((j-7.5)*13,58+12*Math.sin(j*.7+t),9,j%3?pink:gold))
+ lab(i?'Growth hormone|Hormone tăng trưởng':'Enzymes in the endosperm|Enzyme trong nội nhũ',0,125,gold,20)
+ }else{
+ let p=part(0,10)
+ for(let j of [0,1]){
+ let y=j?58:-57
+ lab(j?'Modified|Biến đổi gene':'Control|Đối chứng',-155,y,j?gold:white,16)
+ if(i){let k=.27+p*(j?.67:.38);fish(-62+k*168,y,k)}
+ else for(let b=0;b<4;b++)grain(-25+b*69,y,.67,j,-.66)
+ }
+ if(i){path('#abc4e6',2,[-61,139],[231,139]);dot(-61+p*292,139,6,gold);tx(tr('Time|Thời gian',true),-150,139,white,14)}
+ else lab('Milled grains|Hạt gạo đã xay xát',0,141,white,17)
+ }
+ })
+ })}
+
+function current(){mode=0;while(mode<5&&t>=times[mode+1])mode++}
+function refresh(){current();ui();dirty=true;prev=mode}
+function frame(ms){
+ let dt=Math.min(.15,(ms-last)/1000);last=ms
+ if(run&&!quiz){t+=dt*Number($('speed').value);if(stops&&t>=times[mode+1]){t=times[mode+1]-.01;run=false;ui()}
+ if(t>=72){t=72;run=false;ui()}current();if(prev!==mode)refresh();dirty=true}
+ if(dirty){paint();$('time').textContent=t.toFixed(1)+' / 72 s';$('seek').value=t;dirty=false}
+ requestAnimationFrame(frame)
+}
+function resize(){w=cv.clientWidth;h=cv.clientHeight;let d=Math.min(2,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);dirty=true}
+new ResizeObserver(resize).observe(cv)
+$('pure').onclick=()=>{focus=!focus;document.body.classList.toggle('focus',focus);ui()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>$('full').textContent='F11')
+$('play').onclick=()=>{if(quiz){quiz=false;refresh();return}compare=false;if(t>=71.98)t=0;else if(!run&&times[mode+1]-t<.02)t=times[mode+1];run=!run;refresh()}
+$('tour').onclick=()=>{quiz=false;compare=false;t=0;run=true;refresh()}
+$('cross').onclick=()=>{compare=false;quiz=!quiz;answer=-1;run=false;refresh()}
+$('seek').oninput=e=>{quiz=false;compare=false;t=+e.target.value;run=false;refresh()}
+for(let i=1;i<=8;i++)$('speed').add(new Option(i/4+'×',i/4,i===4,i===4))
+resize();refresh();requestAnimationFrame(frame)
+
+</script></html>
